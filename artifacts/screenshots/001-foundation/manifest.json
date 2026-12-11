@@ -1,0 +1,62 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00008112-000678461A45401E",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "095F73C4-0788-4248-99A2-2DD3CD59CC0A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "gallery-dark_0_B22E392D-A48F-4287-AA76-3CBDB4AA7A49.png",
+        "timestamp" : 1797029837.534
+      }
+    ],
+    "testIdentifier" : "ShellScreenshotTests/testGalleryDark()",
+    "testIdentifierURL" : "test://com.apple.xcode/English_Learning/English_LearningUITests/ShellScreenshotTests/testGalleryDark"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00008112-000678461A45401E",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "1D6A6B37-037F-443F-A472-4B5619900A8C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "gallery-light_0_8F65E196-1B21-4CBF-AB94-88E126AFD424.png",
+        "timestamp" : 1797029845.273
+      }
+    ],
+    "testIdentifier" : "ShellScreenshotTests/testGalleryLight()",
+    "testIdentifierURL" : "test://com.apple.xcode/English_Learning/English_LearningUITests/ShellScreenshotTests/testGalleryLight"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00008112-000678461A45401E",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "B47A2D71-BEC6-4B80-952D-612E1A1E01E4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "shell-dark_0_AE590142-04EA-4FED-9163-6AB1F14E46EE.png",
+        "timestamp" : 1797029852.955
+      }
+    ],
+    "testIdentifier" : "ShellScreenshotTests/testShellDark()",
+    "testIdentifierURL" : "test://com.apple.xcode/English_Learning/English_LearningUITests/ShellScreenshotTests/testShellDark"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00008112-000678461A45401E",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "F3E265DD-8466-40D4-B9FD-1AE11C723131.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "shell-light_0_70609E49-B8D2-42B2-810C-6311AC97242D.png",
+        "timestamp" : 1797029860.23
+      }
+    ],
+    "testIdentifier" : "ShellScreenshotTests/testShellLight()",
+    "testIdentifierURL" : "test://com.apple.xcode/English_Learning/English_LearningUITests/ShellScreenshotTests/testShellLight"
+  }
+]
