@@ -9,7 +9,7 @@ final class ShellScreenshotTests: XCTestCase {
     @MainActor
     func testShellLight() throws {
         let app = XCUIApplication()
-        app.launchArguments += ["-skipOnboarding", "-AppleInterfaceStyle", "Light"]
+        app.launchArguments += ["-AppleInterfaceStyle", "Light", "-skipOnboarding"]
         app.launch()
 
         let learnRoot = app.descendants(matching: .any)["root.learn"].firstMatch
@@ -21,7 +21,7 @@ final class ShellScreenshotTests: XCTestCase {
     @MainActor
     func testShellDark() throws {
         let app = XCUIApplication()
-        app.launchArguments += ["-skipOnboarding", "-AppleInterfaceStyle", "Dark"]
+        app.launchArguments += ["-AppleInterfaceStyle", "Dark", "-skipOnboarding"]
         app.launch()
 
         let learnRoot = app.descendants(matching: .any)["root.learn"].firstMatch
