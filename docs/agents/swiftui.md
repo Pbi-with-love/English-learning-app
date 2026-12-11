@@ -17,7 +17,8 @@ Lead = Antigravity Neon (`gemini-4-neon-medium`). Implementers and tester = Hydr
 ## Commands
 Xcode lives in `~/Downloads`, so first run: `export DEVELOPER_DIR=/Users/camlynh/Downloads/Xcode.app/Contents/Developer`
 - Build: `xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' build`
-- Test: `rm -rf build/NNN.xcresult && xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' -resultBundlePath build/NNN.xcresult -only-testing:English_LearningTests test`
+- Test: `rm -rf build/NNN.xcresult && xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' -resultBundlePath build/NNN.xcresult -only-testing:English_LearningTests -parallel-testing-enabled NO COMPILER_INDEX_STORE_ENABLE=NO -quiet test`
+- **Keep the Mac cool (owner request):** the unit-test host opens no window (`AppEntry` suppresses it). Run the full suite at most twice (the tester run and the gate run). While iterating, run only your own test file (`-only-testing:English_LearningTests/<File>`) and never two test runs of your own at once. Never launch the app with `open` or by hand.
 - **Test policy (owner, 2026-12-12): no click-through XCUITest.** Unit tests (view-model logic) and integration tests (flows driven through the view models, `<Feature>FlowTests.swift`), all in `English_LearningTests/` with Swift Testing. No lock and no automation mode are needed; workers run tests in parallel.
 - Screenshots: render each screen with `ImageRenderer` (393×852, light and dark) in an XCTestCase `English_LearningTests/<Feature>SnapshotTests.swift`, attach the PNG as `XCTAttachment` (`.keepAlways`), then `xcrun xcresulttool export attachments --path build/NNN.xcresult --output-path artifacts/screenshots/NNN-<slug>/`. This is evidence for the visual gate, not a pixel test.
 
