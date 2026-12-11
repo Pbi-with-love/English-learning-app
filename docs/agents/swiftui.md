@@ -19,6 +19,7 @@ Xcode lives in `~/Downloads`, so first run: `export DEVELOPER_DIR=/Users/camlynh
 - Build: `xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' build`
 - Test: `rm -rf build/NNN.xcresult && xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' -resultBundlePath build/NNN.xcresult test`
 - Screenshots (UI tests attach them as `XCTAttachment` with `.keepAlways`): `xcrun xcresulttool export attachments --path build/NNN.xcresult --output-path artifacts/screenshots/NNN-<slug>/`
+- Launch arguments: NSArgumentDomain reads `-key value` pairs, so a bare flag such as `-skipOnboarding` swallows the next argument. Put the `-AppleInterfaceStyle Dark` pair **first** and bare flags after it, and read the flags with `CommandLine.arguments.contains(...)`.
 - Known flake: "Unable to update application state promptly … grammarly …" comes from Grammarly, not the code. Quit Grammarly and rerun once.
 
 ## Hard rules (breaking one = Task failed)
