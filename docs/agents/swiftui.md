@@ -17,13 +17,9 @@ Lead = Antigravity Neon (`gemini-4-neon-medium`). Implementers and tester = Hydr
 ## Commands
 Xcode lives in `~/Downloads`, so first run: `export DEVELOPER_DIR=/Users/camlynh/Downloads/Xcode.app/Contents/Developer`
 - Build: `xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' build`
-- Test (full, takes the lock): `rm -rf build/NNN.xcresult && lockf -k /tmp/nordiclingo-xcodebuild.lock xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' -resultBundlePath build/NNN.xcresult -skip-testing:English_LearningUITests/English_LearningUITestsLaunchTests test`
-  (The Xcode template `English_LearningUITestsLaunchTests` flips the system-wide appearance, so any running app such as Discord or Grammarly breaks it; it is skipped, not deleted. `ShellUITests` covers launch.)
-- **Only UI-test runs take the lock.** macOS UI tests drive the real screen, so any run that includes `English_LearningUITests` goes through `lockf -k /tmp/nordiclingo-xcodebuild.lock`, one at a time. Unit-only runs (`-only-testing:English_LearningTests/...`) and plain `build` run **without** the lock, in parallel. Iterate with unit-only runs, and take the lock only for the UI/screenshot run and the final gate run.
-- **The Dock covers the bottom ~28pt** of the 393×852 window on this display, so screenshots may cut the tab-bar labels or a bottom button. Judge clipping from the layout, not from that strip, and say so in the report. Never shrink the window to dodge it.
-- Screenshots (UI tests attach them as `XCTAttachment` with `.keepAlways`): `xcrun xcresulttool export attachments --path build/NNN.xcresult --output-path artifacts/screenshots/NNN-<slug>/`
-- Launch arguments: NSArgumentDomain reads `-key value` pairs, so a bare flag such as `-skipOnboarding` swallows the next argument. Put the `-AppleInterfaceStyle Dark` pair **first** and bare flags after it, and read the flags with `CommandLine.arguments.contains(...)`.
-- Known flake: "Unable to update application state promptly … grammarly …" comes from Grammarly, not the code. The owner allows killing **only** its helpers before a UI test run: `pkill -f "Grammarly Desktop Update Service"; pkill -f "Grammarly Desktop Helper"`. Kill nothing else, and never delete a test to dodge it.
+- Test: `rm -rf build/NNN.xcresult && xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' -resultBundlePath build/NNN.xcresult -only-testing:English_LearningTests test`
+- **Test policy (owner, 2026-12-12): no click-through XCUITest.** Unit tests (view-model logic) and integration tests (flows driven through the view models, `<Feature>FlowTests.swift`), all in `English_LearningTests/` with Swift Testing. No lock and no automation mode are needed; workers run tests in parallel.
+- Screenshots: render each screen with `ImageRenderer` (393×852, light and dark) in an XCTestCase `English_LearningTests/<Feature>SnapshotTests.swift`, attach the PNG as `XCTAttachment` (`.keepAlways`), then `xcrun xcresulttool export attachments --path build/NNN.xcresult --output-path artifacts/screenshots/NNN-<slug>/`. This is evidence for the visual gate, not a pixel test.
 
 ## Hard rules (breaking one = Task failed)
 1. **Read only what you need:** the spec, the files in its `reads:`, `AGENTS.md`, and the mockups the spec names.
@@ -37,7 +33,7 @@ Xcode lives in `~/Downloads`, so first run: `export DEVELOPER_DIR=/Users/camlynh
 
 ## Lead procedure (Neon)
 1. Run `Commands.Test` once to see the current state.
-2. **Tests first:** Swift Testing for view-model and state criteria. XCUITest (`accessibilityIdentifier` based) for flows, plus one screenshot test per screen the spec lists, in light and dark (`app.launchArguments += ["-AppleInterfaceStyle", "Dark"]`). Confirm they are red, commit `test(NNN): <slug>`, and note the SHA.
+2. **Tests first:** Swift Testing unit tests for view-model and state criteria, integration tests for each flow (through the view models, no UI), and an `ImageRenderer` snapshot test per screen the spec lists, in light and dark. Confirm they are red, commit `test(NNN): <slug>`, and note the SHA.
 3. **Split** the work into Hydrogen implementer subtasks with disjoint file sets (skill `swiftui-implement`). A small spec gets exactly one implementer; run at most 3 in parallel.
 4. **Test:** after the implementers finish, a Hydrogen tester runs `swiftui-verify`.
 5. **Gate (you, not a subagent):**

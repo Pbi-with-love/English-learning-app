@@ -29,10 +29,10 @@ On first launch the user picks a language direction and a level, then lands in t
 - Must not touch: `Shared/**`, other `Features/*`, project.pbxproj, docs/, design/
 
 ## Tests (written test-first by the lead)
-- Unit `English_LearningTests/OnboardingTests.swift`: the Continue/Start enabled states; finishing sets pair, level and `hasOnboarded`; the level title follows the target language
-- UI `English_LearningUITests/OnboardingUITests.swift` (with `-resetOnboarding`): welcome → direction → level → the Learn tab is shown; a relaunch without the flag skips onboarding
-- UI `English_LearningUITests/SettingsUITests.swift` (launch with `-skipOnboarding -openSettings`): change the level to B1, close; reopen (relaunch with `-openSettings`) and it shows B1
-- Screenshot tests: each of the 4 screens, light and dark
+Owner policy: no click-through XCUITest; everything lives in `English_LearningTests/`.
+- Unit `English_LearningTests/OnboardingTests.swift`: the Continue/Start enabled states; finishing sets pair, level and `hasOnboarded`; the level title follows the target language; `-skipOnboarding` and `-resetOnboarding` handling (parse from an injected argument list)
+- Integration `English_LearningTests/OnboardingFlowTests.swift`: welcome → direction → level → finish leaves `AppSettings` at fi→en / B1 (for example) with `hasOnboarded` true; Settings changes the level to B1 and the shared `AppSettings` shows B1; appearance System/Light/Dark maps to the right `ColorScheme?`
+- Snapshot `English_LearningTests/OnboardingSnapshotTests.swift` (`ImageRenderer` + `XCTAttachment`): each of the 4 screens, light and dark
 
 ## Screenshots
 `artifacts/screenshots/002-onboarding-settings/`: welcome, direction, level, settings (×light/dark)
