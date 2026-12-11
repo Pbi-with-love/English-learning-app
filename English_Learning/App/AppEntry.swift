@@ -8,9 +8,29 @@ struct EnglishLearningApp: App {
         static let phoneHeight: CGFloat = 852
     }
 
+    @AppStorage(AppSettings.hasOnboardedStorageKey) private var hasOnboarded = false
+    @State private var settings: AppSettings
+    @State private var isLaunchSettingsPresented: Bool
+
+    private let launchOptions: OnboardingLaunchOptions
+
     init() {
         // Prevent macOS window-state restoration from reopening with zero windows after UI test termination.
         UserDefaults.standard.set(true, forKey: "ApplePersistenceIgnoreState")
+
+        let options = OnboardingLaunchOptions(arguments: CommandLine.arguments)
+        let currentStored = UserDefaults.standard.bool(forKey: AppSettings.hasOnboardedStorageKey)
+        let resolvedStored = options.resolvedStoredHasOnboarded(current: currentStored)
+        if resolvedStored != currentStored {
+            UserDefaults.standard.set(resolvedStored, forKey: AppSettings.hasOnboardedStorageKey)
+        }
+
+        let sharedSettings = AppSettings()
+        sharedSettings.hasOnboarded = resolvedStored
+
+        self.launchOptions = options
+        _settings = State(initialValue: sharedSettings)
+        _isLaunchSettingsPresented = State(initialValue: options.openSettings)
     }
 
     var body: some Scene {
@@ -33,6 +53,7 @@ struct EnglishLearningApp: App {
             EmptyView()
         } else {
             appContent
+                .preferredColorScheme(forcedColorScheme ?? settings.appearance.colorScheme)
         }
     }
 
@@ -41,14 +62,35 @@ struct EnglishLearningApp: App {
         #if DEBUG
         if CommandLine.arguments.contains("-componentGallery") {
             ComponentGalleryView()
-                .preferredColorScheme(forcedColorScheme)
         } else {
-            RootView()
-                .preferredColorScheme(forcedColorScheme)
+            mainFlowContent
         }
         #else
-        RootView()
+        mainFlowContent
         #endif
+    }
+
+    @ViewBuilder
+    private var mainFlowContent: some View {
+        Group {
+            if shouldPresentOnboarding {
+                OnboardingRootView()
+                    .environment(settings)
+            } else {
+                RootView()
+            }
+        }
+        .sheet(isPresented: $isLaunchSettingsPresented) {
+            SettingsView()
+                .environment(settings)
+        }
+    }
+
+    private var shouldPresentOnboarding: Bool {
+        if launchOptions.skipOnboarding {
+            return false
+        }
+        return !hasOnboarded
     }
 
     private var forcedColorScheme: ColorScheme? {
