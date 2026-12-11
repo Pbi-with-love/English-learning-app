@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read — Paragraph Reader | NordicLingo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'nordic-blue': '#1F4E8C',
+        'nordic-sky': '#2B6CB0',
+        'ice-blue': '#EBF3FF',
+        'nordic-teal': '#1B7A78',
+        'teal-tint': '#E3F6F5',
+        'warm-yellow': '#F2C14E',
+        'warm-amber': '#D97706',
+        'success-green': '#3BA55C',
+        'error-red': '#D9534F',
+        'light-primary': '#1F4E8C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E7FF',
+        'light-on-primary-container': '#001B3D',
+        'light-secondary': '#785A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD4',
+        'light-on-secondary-container': '#251A00',
+        'light-tertiary': '#582C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#2F1500',
+        'light-error': '#AC3231',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#410004',
+        'light-success': '#006D33',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C4FFCB',
+        'light-on-success-container': '#00210B',
+        'light-surface': '#F4F8FF',
+        'light-surface-dim': '#D5E0F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBF3FF',
+        'light-surface-container': '#E2ECFC',
+        'light-surface-container-high': '#DAE6F8',
+        'light-surface-container-highest': '#D1DFF4',
+        'light-on-surface': '#1A1C20',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#707785',
+        'light-outline-variant': '#C0D1EB',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1F4E8C',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#F0C04D',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#5B4300',
+        'dark-on-secondary-container': '#FFDF9D',
+        'dark-tertiary': '#FFB77E',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#793F00',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-error': '#FFB3AE',
+        'dark-on-error': '#68000B',
+        'dark-error-container': '#8B191D',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-success': '#73DC8C',
+        'dark-on-success': '#003917',
+        'dark-success-container': '#005224',
+        'dark-on-success-container': '#C4FFCB',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#111317',
+        'dark-surface-bright': '#37393E',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#1A1C20',
+        'dark-surface-container': '#1E2024',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E8',
+        'dark-on-surface-variant': '#C3C6D2',
+        'dark-outline': '#8D919B',
+        'dark-outline-variant': '#434750',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'target': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'target-lg': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '240ms',
+        'node-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+        'node-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'node-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-gradient-to-b from-ice-blue via-light-surface to-light-surface-container-low max-w-[393px] mx-auto justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Reader Bar -->
+    <header class="sticky top-0 z-20 bg-ice-blue/95 border-b border-light-outline-variant/60 px-lg py-md flex flex-col gap-sm">
+      <div class="flex items-center justify-between gap-sm">
+        <button type="button" aria-label="Back to reading list" class="inline-flex items-center gap-xs text-light-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back_ios_new</span>
+          <span data-design-text-token="label-lg">Read</span>
+        </button>
+
+        <div class="flex items-center gap-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container">A2</span>
+          <button id="font-size-btn" type="button" aria-label="Change text size" class="px-sm py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 font-label text-label-md text-light-on-surface">
+            <span data-design-text-token="label-md">Aa</span>
+          </button>
+          <button type="button" aria-label="Play full paragraph audio" class="w-9 h-9 rounded-full bg-gradient-to-br from-light-primary to-nordic-teal text-light-on-primary inline-flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Audio Playback Progress -->
+      <div class="flex items-center gap-sm">
+        <div class="flex-1 h-1.5 rounded-full bg-light-surface-container-highest overflow-hidden">
+          <div class="w-1/4 h-full rounded-full bg-gradient-to-r from-light-primary to-nordic-teal"></div>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0:14 / 0:52</span>
+      </div>
+    </header>
+
+    <!-- Main Reading Content -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+      <div class="flex items-center gap-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-teal-tint text-nordic-teal">Daily life</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap any word for meaning</span>
+      </div>
+
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">Lauantai saunassa</h1>
+
+      <!-- Interactive Finnish Paragraph -->
+      <article id="reader-body" class="font-body text-body-lg leading-relaxed text-light-on-surface flex flex-col gap-md">
+        <p class="text-pretty">
+          <button type="button" data-word="Lauantaina" data-lemma="lauantai" data-meaning="on Saturday" class="hover:bg-light-primary-container/50 rounded-sm px-xs">Lauantaina</button>
+          illalla lämmitämme
+          <button type="button" data-word="saunan" data-lemma="sauna" data-meaning="the sauna" class="border-b-2 border-dotted border-nordic-teal bg-teal-tint/70 text-nordic-teal font-semibold rounded-sm px-xs">saunan</button>
+          kotona. Ulkona on jo viileää, mutta saunassa on lämmin ja rauhallinen tunnelma. Heitän
+          <button type="button" data-word="löylyä" data-lemma="löyly" data-meaning="steam (on sauna stones)" class="border-b-2 border-dotted border-light-primary hover:bg-light-primary-container/40 rounded-sm px-xs">löylyä</button>
+          kiukaalle ja kuuntelen veden sihinää.
+        </p>
+        <p class="text-pretty">
+          Saunan jälkeen juomme kylmää
+          <button type="button" data-word="mehua" data-lemma="mehu" data-meaning="juice" class="hover:bg-light-primary-container/40 rounded-sm px-xs">mehua</button>
+          parvekkeella ja syömme tuoreita
+          <button type="button" data-word="karjalanpiirakoita" data-lemma="karjalanpiirakka" data-meaning="Karelian pastries" class="border-b-2 border-dotted border-warm-amber hover:bg-light-secondary-container/60 rounded-sm px-xs">karjalanpiirakoita</button>.
+        </p>
+      </article>
+
+      <!-- Word Inspector Popover -->
+      <aside id="word-popover" aria-label="Word meaning" class="rounded-lg bg-light-surface-container-lowest p-md border border-light-outline-variant/80 shadow-md flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-baseline gap-sm">
+            <span id="pop-word" data-design-text-token="target-lg" class="font-target text-target-lg text-light-on-surface">saunan</span>
+            <span id="pop-lemma" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-nordic-teal">base: sauna</span>
+          </div>
+          <p id="pop-meaning" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">the sauna</p>
+        </div>
+
+        <div class="flex items-center gap-xs shrink-0">
+          <button type="button" aria-label="Listen to word" class="w-9 h-9 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-teal-tint text-nordic-teal font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Cards</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Show Translation Toggle & Paragraph -->
+      <div class="flex flex-col gap-sm pt-sm border-t border-light-outline-variant/50">
+        <button id="toggle-full-translation" type="button" class="self-start inline-flex items-center gap-xs font-label text-label-md text-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+          <span data-design-text-token="label-md">Show translation</span>
+        </button>
+        <p id="full-translation" hidden data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          On Saturday evening we heat the sauna at home. Outside it is already cool, but in the sauna the atmosphere is warm and peaceful. I throw water on the stove and listen to the hiss of the steam. After the sauna we drink cold juice on the balcony and eat fresh Karelian pastries.
+        </p>
+      </div>
+    </main>
+
+    <!-- Bottom Quiz CTA -->
+    <footer class="px-lg pt-sm pb-lg bg-light-surface-container-low/80 border-t border-light-outline-variant/50">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-gradient-to-r from-light-primary via-nordic-sky to-nordic-teal text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+        <span data-design-text-token="label-lg">Take the quiz (3 questions)</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const popWord = document.getElementById('pop-word');
+      const popLemma = document.getElementById('pop-lemma');
+      const popMeaning = document.getElementById('pop-meaning');
+
+      document.querySelectorAll('[data-word]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          popWord.textContent = btn.getAttribute('data-word');
+          popLemma.textContent = 'base: ' + btn.getAttribute('data-lemma');
+          popMeaning.textContent = btn.getAttribute('data-meaning');
+        });
+      });
+
+      const toggleBtn = document.getElementById('toggle-full-translation');
+      const fullTranslation = document.getElementById('full-translation');
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = fullTranslation.hasAttribute('hidden');
+        if (isHidden) {
+          fullTranslation.removeAttribute('hidden');
+          toggleBtn.querySelector('span:last-child').textContent = 'Hide translation';
+        } else {
+          fullTranslation.setAttribute('hidden', '');
+          toggleBtn.querySelector('span:last-child').textContent = 'Show translation';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

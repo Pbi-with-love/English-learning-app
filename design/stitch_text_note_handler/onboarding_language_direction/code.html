@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding — Language Direction | NordicLingo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'nordic-blue': '#1F4E8C',
+        'nordic-sky': '#2B6CB0',
+        'ice-blue': '#EBF3FF',
+        'nordic-teal': '#1B7A78',
+        'teal-tint': '#E3F6F5',
+        'warm-yellow': '#F2C14E',
+        'warm-amber': '#D97706',
+        'success-green': '#3BA55C',
+        'error-red': '#D9534F',
+        'light-primary': '#1F4E8C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E7FF',
+        'light-on-primary-container': '#001B3D',
+        'light-secondary': '#785A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD4',
+        'light-on-secondary-container': '#251A00',
+        'light-tertiary': '#582C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#2F1500',
+        'light-error': '#AC3231',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#410004',
+        'light-success': '#006D33',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C4FFCB',
+        'light-on-success-container': '#00210B',
+        'light-surface': '#F4F8FF',
+        'light-surface-dim': '#D5E0F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBF3FF',
+        'light-surface-container': '#E2ECFC',
+        'light-surface-container-high': '#DAE6F8',
+        'light-surface-container-highest': '#D1DFF4',
+        'light-on-surface': '#1A1C20',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#707785',
+        'light-outline-variant': '#C0D1EB',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1F4E8C',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#F0C04D',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#5B4300',
+        'dark-on-secondary-container': '#FFDF9D',
+        'dark-tertiary': '#FFB77E',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#793F00',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-error': '#FFB3AE',
+        'dark-on-error': '#68000B',
+        'dark-error-container': '#8B191D',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-success': '#73DC8C',
+        'dark-on-success': '#003917',
+        'dark-success-container': '#005224',
+        'dark-on-success-container': '#C4FFCB',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#111317',
+        'dark-surface-bright': '#37393E',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#1A1C20',
+        'dark-surface-container': '#1E2024',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E8',
+        'dark-on-surface-variant': '#C3C6D2',
+        'dark-outline': '#8D919B',
+        'dark-outline-variant': '#434750',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'target': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'target-lg': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '240ms',
+        'node-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+        'node-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'node-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-gradient-to-b from-ice-blue via-light-surface to-teal-tint/50 max-w-[393px] mx-auto px-lg pt-md pb-xl justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Back Button & Step Progress -->
+    <header class="flex items-center gap-md">
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant/70 shadow-sm shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <div class="flex-1 h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+        <div class="w-1/2 h-full rounded-full bg-gradient-to-r from-light-primary to-nordic-teal"></div>
+      </div>
+    </header>
+
+    <!-- Main Selection -->
+    <main class="flex-1 flex flex-col gap-xl pt-xl">
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">
+          What do you want to learn?
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          App labels will appear in your known language.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-md">
+        <!-- Option 1: Finnish -->
+        <button type="button" data-lang-card="fi" class="w-full text-left rounded-lg bg-light-surface-container-lowest p-lg border border-light-outline-variant shadow-sm flex items-center justify-between gap-md hover:bg-light-surface-container-low transition-colors">
+          <div class="flex items-center gap-md">
+            <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md">FI</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Finnish</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">I speak English</span>
+            </div>
+          </div>
+          <span data-check class="material-symbols-outlined text-[24px] text-light-primary" hidden style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+
+        <!-- Option 2: English -->
+        <button type="button" data-lang-card="en" class="w-full text-left rounded-lg bg-light-surface-container-lowest p-lg border border-light-outline-variant shadow-sm flex items-center justify-between gap-md hover:bg-light-surface-container-low transition-colors">
+          <div class="flex items-center gap-md">
+            <div class="w-12 h-12 rounded-md bg-teal-tint text-nordic-teal flex items-center justify-center shrink-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md">EN</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">English</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">I speak Finnish</span>
+            </div>
+          </div>
+          <span data-check class="material-symbols-outlined text-[24px] text-light-primary" hidden style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Continue (Disabled until selection) -->
+    <footer>
+      <button id="continue-btn" type="button" disabled class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-surface-container-highest text-light-on-surface-variant opacity-60 cursor-not-allowed font-label text-label-lg">
+        <span data-design-text-token="label-lg">Continue</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('[data-lang-card]');
+      const continueBtn = document.getElementById('continue-btn');
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          cards.forEach((c) => {
+            c.classList.remove('border-2', 'border-light-primary', 'bg-ice-blue/60');
+            c.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+            c.querySelector('[data-check]').setAttribute('hidden', '');
+          });
+
+          card.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          card.classList.add('border-2', 'border-light-primary', 'bg-ice-blue/60');
+          card.querySelector('[data-check]').removeAttribute('hidden');
+
+          continueBtn.disabled = false;
+          continueBtn.className = 'w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-gradient-to-r from-light-primary to-nordic-teal text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

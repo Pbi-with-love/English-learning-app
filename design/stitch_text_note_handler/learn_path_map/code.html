@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn — Path Map | NordicLingo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'nordic-blue': '#1F4E8C',
+        'nordic-sky': '#2B6CB0',
+        'ice-blue': '#EBF3FF',
+        'nordic-teal': '#1B7A78',
+        'teal-tint': '#E3F6F5',
+        'warm-yellow': '#F2C14E',
+        'warm-amber': '#D97706',
+        'success-green': '#3BA55C',
+        'error-red': '#D9534F',
+        'light-primary': '#1F4E8C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E7FF',
+        'light-on-primary-container': '#001B3D',
+        'light-secondary': '#785A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD4',
+        'light-on-secondary-container': '#251A00',
+        'light-tertiary': '#582C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#2F1500',
+        'light-error': '#AC3231',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#410004',
+        'light-success': '#006D33',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C4FFCB',
+        'light-on-success-container': '#00210B',
+        'light-surface': '#F4F8FF',
+        'light-surface-dim': '#D5E0F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBF3FF',
+        'light-surface-container': '#E2ECFC',
+        'light-surface-container-high': '#DAE6F8',
+        'light-surface-container-highest': '#D1DFF4',
+        'light-on-surface': '#1A1C20',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#707785',
+        'light-outline-variant': '#C0D1EB',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1F4E8C',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#F0C04D',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#5B4300',
+        'dark-on-secondary-container': '#FFDF9D',
+        'dark-tertiary': '#FFB77E',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#793F00',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-error': '#FFB3AE',
+        'dark-on-error': '#68000B',
+        'dark-error-container': '#8B191D',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-success': '#73DC8C',
+        'dark-on-success': '#003917',
+        'dark-success-container': '#005224',
+        'dark-on-success-container': '#C4FFCB',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#111317',
+        'dark-surface-bright': '#37393E',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#1A1C20',
+        'dark-surface-container': '#1E2024',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E8',
+        'dark-on-surface-variant': '#C3C6D2',
+        'dark-outline': '#8D919B',
+        'dark-outline-variant': '#434750',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'target': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'target-lg': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '240ms',
+        'node-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+        'node-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'node-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.48;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 0.14;
+      }
+    }
+    .animate-node-ring {
+      animation: pulseRing 1800ms ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-gradient-to-b from-ice-blue via-light-surface to-light-surface-container-low max-w-[393px] mx-auto relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-ice-blue/95 border-b border-light-outline-variant/60 px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center justify-center gap-xs px-md py-xs rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/70 shadow-sm font-label text-label-md">
+          <span data-design-text-token="label-md">EN → FI</span>
+        </span>
+
+        <!-- Streak Counter -->
+        <div aria-label="7 day streak" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container border border-warm-yellow/40">
+          <span class="material-symbols-outlined text-[18px] text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">7</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant/70 shadow-sm transition-colors duration-tap-feedback ease-tap-feedback hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+      </button>
+    </header>
+
+    <!-- Main Roleplay Path -->
+    <main class="flex-1 px-lg pt-lg pb-2xl flex flex-col gap-xl">
+
+      <!-- UNIT 1 -->
+      <section aria-labelledby="unit-1-title" class="flex flex-col gap-lg">
+        <!-- COMPONENT: card-elevated (with subtle Nordic blue gradient) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative overflow-hidden w-full rounded-lg bg-gradient-to-br from-light-primary to-nordic-sky text-light-on-primary p-lg shadow-md flex flex-col gap-sm">
+          <!-- Subtle decorative Nordic contour arc -->
+          <svg aria-hidden="true" class="absolute -right-6 -bottom-6 w-32 h-32 text-light-on-primary/10 pointer-events-none" viewBox="0 0 120 120" fill="none">
+            <circle cx="80" cy="80" r="56" stroke="currentColor" stroke-width="14"></circle>
+            <circle cx="80" cy="80" r="30" stroke="currentColor" stroke-width="10"></circle>
+          </svg>
+
+          <header class="relative z-10 flex items-center justify-between gap-sm">
+            <h1 id="unit-1-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Unit 1 · Kaupassa – At the store</h1>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container shrink-0">A1</span>
+          </header>
+
+          <div class="relative z-10 flex items-center justify-between gap-md">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">3 of 5 dialogues completed</p>
+            <div class="w-20 h-2 rounded-full bg-light-on-primary/20 overflow-hidden" aria-hidden="true">
+              <div class="w-3/5 h-full rounded-full bg-warm-yellow"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Winding Map Container (Unit 1) -->
+        <div class="relative w-full py-sm flex flex-col items-center gap-xl">
+
+          <!-- Connecting Winding Trail SVG + Nordic Landmarks -->
+          <svg aria-hidden="true" class="absolute inset-x-0 top-0 w-full h-full pointer-events-none z-0" viewBox="0 0 361 680" preserveAspectRatio="none" fill="none">
+            <!-- Soft Nordic landscape contour blobs -->
+            <ellipse cx="52" cy="120" rx="44" ry="26" fill="#E2ECFC" opacity="0.65"></ellipse>
+            <ellipse cx="308" cy="245" rx="48" ry="30" fill="#E2ECFC" opacity="0.6"></ellipse>
+            <ellipse cx="58" cy="540" rx="52" ry="28" fill="#E2ECFC" opacity="0.55"></ellipse>
+
+            <!-- Minimal Nordic pine landmarks -->
+            <g fill="#C0D1EB" opacity="0.75">
+              <path d="M44 108l-10 18h20l-10-18zm0 11l-12 19h24l-12-19z"></path>
+              <path d="M64 116l-7 13h14l-7-13z"></path>
+              <path d="M312 225l-10 18h20l-10-18zm0 11l-12 19h24l-12-19z"></path>
+              <path d="M48 525l-9 16h18l-9-16z"></path>
+            </g>
+
+            <!-- Soft outer glow behind completed trail -->
+            <path d="M 180 42 C 180 105, 134 110, 134 162 C 134 214, 226 220, 226 276 C 226 332, 152 350, 152 404" stroke="#D6E7FF" stroke-width="14" stroke-linecap="round"></path>
+            <!-- Completed solid trail (Lesson 1 -> 2 -> 3 -> 4) -->
+            <path d="M 180 42 C 180 105, 134 110, 134 162 C 134 214, 226 220, 226 276 C 226 332, 152 350, 152 404" stroke="#3B7BC8" stroke-width="5" stroke-linecap="round"></path>
+            <!-- Upcoming dashed trail (Lesson 4 -> 5) -->
+            <path d="M 152 415 C 152 545, 214 555, 214 622" stroke="#C0D1EB" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"></path>
+          </svg>
+
+          <!-- Lesson 1 (Completed) - Center -->
+          <div class="relative z-10 flex flex-col items-center gap-xs">
+            <button type="button" data-lesson-btn data-title="Greetings &amp; numbers" data-goal="Say hello and count items from one to ten." data-turns="5 turns" data-state="completed" aria-label="Lesson 1: Greetings and numbers, completed" class="w-16 h-16 rounded-full bg-gradient-to-br from-nordic-sky to-light-primary text-light-on-primary border-4 border-light-surface-container-lowest shadow-md flex items-center justify-center transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">check</span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-container-lowest/90 text-light-on-surface-variant shadow-sm">Greetings</span>
+          </div>
+
+          <!-- Lesson 2 (Completed) - Left offset -->
+          <div class="relative z-10 flex flex-col items-center gap-xs -translate-x-12">
+            <button type="button" data-lesson-btn data-title="Finding groceries" data-goal="Ask where milk, bread, and fruit are in the aisle." data-turns="5 turns" data-state="completed" aria-label="Lesson 2: Finding groceries, completed" class="w-16 h-16 rounded-full bg-gradient-to-br from-nordic-sky to-light-primary text-light-on-primary border-4 border-light-surface-container-lowest shadow-md flex items-center justify-center transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">check</span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-container-lowest/90 text-light-on-surface-variant shadow-sm">Groceries</span>
+          </div>
+
+          <!-- Lesson 3 (Completed) - Right offset -->
+          <div class="relative z-10 flex flex-col items-center gap-xs translate-x-12">
+            <button type="button" data-lesson-btn data-title="At the checkout" data-goal="Ask for a bag and pay by card politely." data-turns="6 turns" data-state="completed" aria-label="Lesson 3: At the checkout, completed" class="w-16 h-16 rounded-full bg-gradient-to-br from-nordic-sky to-light-primary text-light-on-primary border-4 border-light-surface-container-lowest shadow-md flex items-center justify-center transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">check</span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-container-lowest/90 text-light-on-surface-variant shadow-sm">Checkout</span>
+          </div>
+
+          <!-- Lesson 4 (Current) - Left offset + Start bubble + Popover -->
+          <div class="relative z-10 w-full flex flex-col items-center gap-md">
+            <div class="flex flex-col items-center gap-sm -translate-x-7 relative">
+              <!-- Start Bubble -->
+              <div class="px-md py-xs rounded-full bg-warm-yellow text-light-on-secondary-container shadow-sm border border-light-surface-container-lowest">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Start</span>
+              </div>
+
+              <!-- Current Node with Pulsing Ring -->
+              <div class="relative flex items-center justify-center">
+                <span aria-hidden="true" class="absolute inset-0 rounded-full border-4 border-nordic-sky animate-node-ring"></span>
+                <button type="button" data-lesson-btn data-title="Buying coffee" data-goal="Order a coffee and ask for oat milk" data-turns="6 turns" data-state="current" aria-label="Lesson 4: Buying coffee, current lesson" aria-expanded="true" class="relative w-20 h-20 rounded-full bg-gradient-to-br from-nordic-sky to-light-primary text-light-on-primary shadow-md border-4 border-light-surface-container-lowest flex items-center justify-center transition-transform duration-tap-feedback ease-tap-feedback active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_cafe</span>
+                </button>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-md py-xs rounded-full bg-light-surface-container-lowest text-light-primary shadow-sm border border-light-outline-variant/50">Buying coffee</span>
+            </div>
+
+            <!-- Lesson Popover Card (Action Card) -->
+            <!-- COMPONENT: card-action -->
+            <article id="lesson-popover" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-light-surface-container-lowest p-lg shadow-md border border-light-outline-variant/80 flex flex-col gap-md">
+              <header class="flex items-start justify-between gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <h2 id="popover-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Buying coffee</h2>
+                  <p id="popover-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6 turns · Café roleplay</p>
+                </div>
+                <button id="popover-close" type="button" aria-label="Close lesson details" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                </button>
+              </header>
+              <div>
+                <p id="popover-goal" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">Order a coffee and ask for oat milk</p>
+              </div>
+              <footer>
+                <!-- COMPONENT: button-primary (subtle gradient) -->
+                <button id="popover-cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-gradient-to-r from-light-primary to-nordic-sky text-light-on-primary font-label text-label-lg shadow-sm transition-opacity duration-tap-feedback ease-tap-feedback hover:opacity-95 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg">Start lesson</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Lesson 5 (Locked Unit Finale) - Right offset -->
+          <div class="relative z-10 flex flex-col items-center gap-xs translate-x-9">
+            <button type="button" data-lesson-btn data-title="Paying the bill" data-goal="Ask for the receipt and thank the cashier." data-turns="5 turns" data-state="locked" aria-label="Lesson 5: Paying the bill, locked" class="w-16 h-16 rounded-full bg-light-surface-container-high text-light-on-surface-variant border-4 border-light-surface-container-lowest shadow-sm flex items-center justify-center transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-container-lowest/80 text-light-on-surface-variant">Paying</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- UNIT 2 -->
+      <section aria-labelledby="unit-2-title" class="flex flex-col gap-lg">
+        <!-- COMPONENT: card-elevated (soft light-blue gradient) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-gradient-to-br from-light-surface-container-lowest to-ice-blue p-lg border border-light-outline-variant/80 shadow-sm flex flex-col gap-xs">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 id="unit-2-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-pretty">Unit 2 · Matkalla – Travel</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container shrink-0">A1</span>
+          </header>
+          <div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Complete Unit 1 to unlock 5 new dialogues</p>
+          </div>
+        </article>
+
+        <!-- Winding Map Container (Unit 2 - Locked) -->
+        <div class="relative w-full py-sm flex flex-col items-center gap-xl">
+
+          <!-- Connecting Dashed Trail SVG (Unit 2) -->
+          <svg aria-hidden="true" class="absolute inset-x-0 top-0 w-full h-full pointer-events-none z-0" viewBox="0 0 361 520" preserveAspectRatio="none" fill="none">
+            <ellipse cx="296" cy="145" rx="46" ry="26" fill="#E2ECFC" opacity="0.55"></ellipse>
+            <ellipse cx="64" cy="365" rx="48" ry="28" fill="#E2ECFC" opacity="0.55"></ellipse>
+            <path d="M 180 42 C 180 102, 136 108, 136 156 C 136 204, 224 210, 224 260 C 224 310, 152 320, 152 368 C 152 416, 206 426, 206 474" stroke="#C0D1EB" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"></path>
+          </svg>
+
+          <div class="relative z-10 flex flex-col items-center gap-xs">
+            <button type="button" data-lesson-btn data-title="Buying a tram ticket" data-goal="Choose a zone and buy a single ticket." data-turns="5 turns" data-state="locked" aria-label="Unit 2 Lesson 1: Buying a tram ticket, locked" class="w-16 h-16 rounded-full bg-light-surface-container-high text-light-on-surface-variant border-4 border-light-surface-container-lowest shadow-sm flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-container-lowest/80 text-light-on-surface-variant">Tram ticket</span>
+          </div>
+
+          <div class="relative z-10 flex flex-col items-center gap-xs -translate-x-11">
+            <button type="button" data-lesson-btn data-title="Asking directions" data-goal="Ask where the nearest train station is." data-turns="6 turns" data-state="locked" aria-label="Unit 2 Lesson 2: Asking directions, locked" class="w-16 h-16 rounded-full bg-light-surface-container-high text-light-on-surface-variant border-4 border-light-surface-container-lowest shadow-sm flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-container-lowest/80 text-light-on-surface-variant">Directions</span>
+          </div>
+
+          <div class="relative z-10 flex flex-col items-center gap-xs translate-x-11">
+            <button type="button" data-lesson-btn data-title="At the hotel" data-goal="Check in and ask about breakfast hours." data-turns="6 turns" data-state="locked" aria-label="Unit 2 Lesson 3: At the hotel, locked" class="w-16 h-16 rounded-full bg-light-surface-container-high text-light-on-surface-variant border-4 border-light-surface-container-lowest shadow-sm flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-container-lowest/80 text-light-on-surface-variant">Hotel</span>
+          </div>
+
+          <div class="relative z-10 flex flex-col items-center gap-xs -translate-x-7">
+            <button type="button" data-lesson-btn data-title="Ordering dinner" data-goal="Read the menu and order a main course." data-turns="7 turns" data-state="locked" aria-label="Unit 2 Lesson 4: Ordering dinner, locked" class="w-16 h-16 rounded-full bg-light-surface-container-high text-light-on-surface-variant border-4 border-light-surface-container-lowest shadow-sm flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-container-lowest/80 text-light-on-surface-variant">Dinner</span>
+          </div>
+
+          <div class="relative z-10 flex flex-col items-center gap-xs translate-x-6">
+            <button type="button" data-lesson-btn data-title="Weekend plans" data-goal="Chat about weather and weekend plans." data-turns="6 turns" data-state="locked" aria-label="Unit 2 Lesson 5: Weekend plans, locked" class="w-16 h-16 rounded-full bg-light-surface-container-high text-light-on-surface-variant border-4 border-light-surface-container-lowest shadow-sm flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">flag</span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-container-lowest/80 text-light-on-surface-variant">Weekend</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom iOS TabView -->
+    <nav aria-label="Primary tabs" class="sticky bottom-0 z-30 bg-light-surface-container-lowest/95 border-t border-light-outline-variant/60">
+      <!-- COMPONENT: tabs-with-icon -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="App navigation" class="grid grid-cols-4 py-sm px-sm">
+          <button role="tab" id="tab-learn" aria-selected="true" tabindex="0" class="flex flex-col items-center gap-xs text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">route</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Learn</span>
+          </button>
+          <button role="tab" id="tab-cards" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">style</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Cards</span>
+          </button>
+          <button role="tab" id="tab-read" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Read</span>
+          </button>
+          <button role="tab" id="tab-speak" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Speak</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const popover = document.getElementById('lesson-popover');
+      const popoverTitle = document.getElementById('popover-title');
+      const popoverMeta = document.getElementById('popover-meta');
+      const popoverGoal = document.getElementById('popover-goal');
+      const popoverCta = document.getElementById('popover-cta');
+      const popoverClose = document.getElementById('popover-close');
+
+      document.querySelectorAll('[data-lesson-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-title');
+          const goal = btn.getAttribute('data-goal');
+          const turns = btn.getAttribute('data-turns');
+          const state = btn.getAttribute('data-state');
+
+          popoverTitle.textContent = title;
+          popoverGoal.textContent = goal;
+          popoverMeta.textContent = turns + (state === 'completed' ? ' · Completed' : state === 'locked' ? ' · Locked' : ' · Ready');
+
+          const ctaLabel = popoverCta.querySelector('span');
+          if (state === 'locked') {
+            popoverCta.disabled = true;
+            popoverCta.classList.add('opacity-60', 'cursor-not-allowed');
+            ctaLabel.textContent = 'Complete previous lesson';
+          } else if (state === 'completed') {
+            popoverCta.disabled = false;
+            popoverCta.classList.remove('opacity-60', 'cursor-not-allowed');
+            ctaLabel.textContent = 'Practice again';
+          } else {
+            popoverCta.disabled = false;
+            popoverCta.classList.remove('opacity-60', 'cursor-not-allowed');
+            ctaLabel.textContent = 'Start lesson';
+          }
+
+          popover.removeAttribute('hidden');
+        });
+      });
+
+      if (popoverClose) {
+        popoverClose.addEventListener('click', () => {
+          popover.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

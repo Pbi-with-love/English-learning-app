@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speak — Prompt &amp; Record | NordicLingo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'nordic-blue': '#1F4E8C',
+        'nordic-sky': '#2B6CB0',
+        'ice-blue': '#EBF3FF',
+        'nordic-teal': '#1B7A78',
+        'teal-tint': '#E3F6F5',
+        'warm-yellow': '#F2C14E',
+        'warm-amber': '#D97706',
+        'success-green': '#3BA55C',
+        'error-red': '#D9534F',
+        'light-primary': '#1F4E8C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E7FF',
+        'light-on-primary-container': '#001B3D',
+        'light-secondary': '#785A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD4',
+        'light-on-secondary-container': '#251A00',
+        'light-tertiary': '#582C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#2F1500',
+        'light-error': '#AC3231',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#410004',
+        'light-success': '#006D33',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C4FFCB',
+        'light-on-success-container': '#00210B',
+        'light-surface': '#F4F8FF',
+        'light-surface-dim': '#D5E0F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBF3FF',
+        'light-surface-container': '#E2ECFC',
+        'light-surface-container-high': '#DAE6F8',
+        'light-surface-container-highest': '#D1DFF4',
+        'light-on-surface': '#1A1C20',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#707785',
+        'light-outline-variant': '#C0D1EB',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1F4E8C',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#F0C04D',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#5B4300',
+        'dark-on-secondary-container': '#FFDF9D',
+        'dark-tertiary': '#FFB77E',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#793F00',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-error': '#FFB3AE',
+        'dark-on-error': '#68000B',
+        'dark-error-container': '#8B191D',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-success': '#73DC8C',
+        'dark-on-success': '#003917',
+        'dark-success-container': '#005224',
+        'dark-on-success-container': '#C4FFCB',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#111317',
+        'dark-surface-bright': '#37393E',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#1A1C20',
+        'dark-surface-container': '#1E2024',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E8',
+        'dark-on-surface-variant': '#C3C6D2',
+        'dark-outline': '#8D919B',
+        'dark-outline-variant': '#434750',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'target': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'target-lg': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '240ms',
+        'node-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+        'node-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'node-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes micPulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.22); opacity: 0.12; }
+    }
+    .animate-mic-ring {
+      animation: micPulse 1400ms ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-gradient-to-b from-ice-blue via-light-surface to-teal-tint/50 max-w-[393px] mx-auto relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-ice-blue/95 border-b border-light-outline-variant/60 px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">Say it better</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">Demo</span>
+      </div>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-full bg-teal-tint text-nordic-teal">A2</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg pt-lg pb-xl flex flex-col justify-between gap-lg">
+
+      <!-- Today's Prompt Card -->
+      <article class="rounded-lg bg-light-surface-container-lowest p-lg border border-light-outline-variant/70 shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-nordic-teal">Today&#39;s question</span>
+          <button id="shuffle-btn" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-container text-light-primary font-label text-label-sm hover:bg-light-primary-container/60">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shuffle</span>
+            <span data-design-text-token="label-sm">New question</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <p id="prompt-target" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Mitä teit eilen?</p>
+          <p id="prompt-translation" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">What did you do yesterday?</p>
+        </div>
+
+        <button id="toggle-prompt-trans" type="button" class="self-start inline-flex items-center gap-xs font-label text-label-md text-light-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility_off</span>
+          <span data-design-text-token="label-md">Hide translation</span>
+        </button>
+      </article>
+
+      <!-- Center Microphone Control -->
+      <section aria-label="Voice recorder" class="flex flex-col items-center text-center gap-lg my-auto py-md">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Speak for 20–60 seconds. Mistakes are fine!</p>
+
+        <div class="relative flex items-center justify-center">
+          <span id="mic-ring" hidden aria-hidden="true" class="absolute inset-0 rounded-full border-4 border-error-red animate-mic-ring"></span>
+          <button id="mic-btn" type="button" aria-label="Start recording" class="relative w-24 h-24 rounded-full bg-gradient-to-br from-light-primary via-nordic-sky to-nordic-teal text-light-on-primary shadow-lg border-4 border-light-surface-container-lowest flex items-center justify-center transition-transform duration-tap-feedback active:scale-95">
+            <span id="mic-icon" class="material-symbols-outlined text-[40px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+          </button>
+        </div>
+
+        <div id="recording-status" class="flex flex-col items-center gap-xs">
+          <span id="timer-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Tap mic to speak</span>
+        </div>
+      </section>
+
+      <!-- Prefer Typing Toggle & Input -->
+      <section class="flex flex-col items-center gap-sm">
+        <button id="toggle-typing-btn" type="button" class="font-label text-label-md text-light-primary hover:underline">
+          <span data-design-text-token="label-md">Prefer typing?</span>
+        </button>
+
+        <div id="typing-box" hidden class="w-full rounded-lg bg-light-surface-container-lowest p-md border border-light-outline-variant/80 shadow-sm flex flex-col gap-sm">
+          <textarea rows="3" placeholder="Write your answer in Finnish..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface p-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+          <button type="button" class="w-full py-sm px-lg rounded-md bg-gradient-to-r from-light-primary to-nordic-teal text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Get feedback</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom iOS TabView (Shell Parity) -->
+    <nav aria-label="Primary tabs" class="sticky bottom-0 z-30 bg-light-surface-container-lowest/95 border-t border-light-outline-variant/60">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="App navigation" class="grid grid-cols-4 py-sm px-sm">
+          <button role="tab" id="tab-learn" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">route</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Learn</span>
+          </button>
+          <button role="tab" id="tab-cards" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">style</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Cards</span>
+          </button>
+          <button role="tab" id="tab-read" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Read</span>
+          </button>
+          <button role="tab" id="tab-speak" aria-selected="true" tabindex="0" class="flex flex-col items-center gap-xs text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Speak</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const prompts = [
+        { fi: 'Mitä teit eilen?', en: 'What did you do yesterday?' },
+        { fi: 'Millainen sää on tänään?', en: 'What is the weather like today?' },
+        { fi: 'Mitä haluaisit tehdä viikonloppuna?', en: 'What would you like to do on the weekend?' }
+      ];
+      let idx = 0;
+      const pTarget = document.getElementById('prompt-target');
+      const pTrans = document.getElementById('prompt-translation');
+      document.getElementById('shuffle-btn').addEventListener('click', () => {
+        idx = (idx + 1) % prompts.length;
+        pTarget.textContent = prompts[idx].fi;
+        pTrans.textContent = prompts[idx].en;
+      });
+
+      const toggleTrans = document.getElementById('toggle-prompt-trans');
+      toggleTrans.addEventListener('click', () => {
+        const isHidden = pTrans.hasAttribute('hidden');
+        if (isHidden) {
+          pTrans.removeAttribute('hidden');
+          toggleTrans.querySelector('span:last-child').textContent = 'Hide translation';
+        } else {
+          pTrans.setAttribute('hidden', '');
+          toggleTrans.querySelector('span:last-child').textContent = 'Show translation';
+        }
+      });
+
+      let recording = false;
+      const micBtn = document.getElementById('mic-btn');
+      const micRing = document.getElementById('mic-ring');
+      const micIcon = document.getElementById('mic-icon');
+      const timerText = document.getElementById('timer-text');
+      micBtn.addEventListener('click', () => {
+        recording = !recording;
+        if (recording) {
+          micRing.removeAttribute('hidden');
+          micBtn.className = 'relative w-24 h-24 rounded-full bg-error-red text-light-on-error shadow-lg border-4 border-light-surface-container-lowest flex items-center justify-center transition-transform duration-tap-feedback active:scale-95';
+          micIcon.textContent = 'stop';
+          timerText.textContent = '0:23 · Tap to finish';
+          timerText.className = 'font-mono text-mono-sm text-light-error tabular-nums';
+        } else {
+          micRing.setAttribute('hidden', '');
+          micBtn.className = 'relative w-24 h-24 rounded-full bg-gradient-to-br from-light-primary via-nordic-sky to-nordic-teal text-light-on-primary shadow-lg border-4 border-light-surface-container-lowest flex items-center justify-center transition-transform duration-tap-feedback active:scale-95';
+          micIcon.textContent = 'mic';
+          timerText.textContent = 'Tap mic to speak';
+          timerText.className = 'font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+        }
+      });
+
+      const toggleTyping = document.getElementById('toggle-typing-btn');
+      const typingBox = document.getElementById('typing-box');
+      toggleTyping.addEventListener('click', () => {
+        if (typingBox.hasAttribute('hidden')) typingBox.removeAttribute('hidden');
+        else typingBox.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+
+
+</body></html>
