@@ -17,7 +17,8 @@ Lead = Antigravity Neon (`gemini-4-neon-medium`). Implementers and tester = Hydr
 ## Commands
 Xcode lives in `~/Downloads`, so first run: `export DEVELOPER_DIR=/Users/camlynh/Downloads/Xcode.app/Contents/Developer`
 - Build: `xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' build`
-- Test: `rm -rf build/NNN.xcresult && xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' -resultBundlePath build/NNN.xcresult test`
+- Test: `rm -rf build/NNN.xcresult && xcodebuild -project English_Learning.xcodeproj -scheme English_Learning -destination 'platform=macOS' -resultBundlePath build/NNN.xcresult -skip-testing:English_LearningUITests/English_LearningUITestsLaunchTests test`
+  (The Xcode template `English_LearningUITestsLaunchTests` flips the system-wide appearance, so any running app such as Discord or Grammarly breaks it; it is skipped, not deleted. `ShellUITests` covers launch.)
 - Screenshots (UI tests attach them as `XCTAttachment` with `.keepAlways`): `xcrun xcresulttool export attachments --path build/NNN.xcresult --output-path artifacts/screenshots/NNN-<slug>/`
 - Launch arguments: NSArgumentDomain reads `-key value` pairs, so a bare flag such as `-skipOnboarding` swallows the next argument. Put the `-AppleInterfaceStyle Dark` pair **first** and bare flags after it, and read the flags with `CommandLine.arguments.contains(...)`.
 - Known flake: "Unable to update application state promptly … grammarly …" comes from Grammarly, not the code. The owner allows killing **only** its helpers before a UI test run: `pkill -f "Grammarly Desktop Update Service"; pkill -f "Grammarly Desktop Helper"`. Kill nothing else, and never delete a test to dodge it.
