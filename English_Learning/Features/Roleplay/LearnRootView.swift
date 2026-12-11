@@ -1,95 +1,119 @@
 import SwiftUI
 
-/// Placeholder root view for the Learn (Roleplay path) tab; replaced in Spec 004.
+/// Roleplay path map root view for the Learn tab.
 struct LearnRootView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(\.openSettings) private var openSettings
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private enum Metrics {
-        static let badgeSize: CGFloat = 44
+    @State private var pathModel: RoleplayPathModel
+
+    init(initialSelectedNodeId: String? = nil) {
+        let model = RoleplayPathModel()
+        if let initialSelectedNodeId {
+            model.selectNode(initialSelectedNodeId)
+        }
+        _pathModel = State(initialValue: model)
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: AppSpacing.xl) {
-                header
+        VStack(spacing: 0) {
+            RoleplayPathHeader(
+                pair: settings.pair,
+                streakDays: pathModel.streakDays,
+                openSettings: openSettings
+            )
 
-                CardContainer {
-                    VStack(alignment: .leading, spacing: AppSpacing.md) {
-                        HStack(spacing: AppSpacing.md) {
-                            ZStack {
-                                RoundedRectangle(cornerRadius: AppRadius.md)
-                                    .fill(AppColors.primaryContainer)
-                                    .frame(width: Metrics.badgeSize, height: Metrics.badgeSize)
-
-                                Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
-                                    .font(AppTypography.titleMd)
-                                    .foregroundStyle(AppColors.primary)
-                            }
-                            .accessibilityHidden(true)
-
-                            VStack(alignment: .leading, spacing: AppSpacing.xs) {
-                                Text("Guided roleplay path")
-                                    .font(AppTypography.titleMd)
-                                    .foregroundStyle(AppColors.onSurface)
-
-                                Text("\(settings.pair.sourceLabel) → \(settings.pair.targetLabel)")
-                                    .font(AppTypography.bodySm)
-                                    .foregroundStyle(AppColors.onSurfaceVariant)
-                            }
+            ScrollViewReader { scrollProxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: AppSpacing.xl) {
+                        ForEach(Array(pathModel.units.enumerated()), id: \.element.id) { index, unit in
+                            UnitPathSection(
+                                unit: unit,
+                                unitNumber: index + 1,
+                                selectedNodeId: pathModel.selectedNodeId,
+                                onSelectNode: { nodeId in
+                                    withAnimation(AppMotion.sheetEnter(reduceMotion: reduceMotion)) {
+                                        pathModel.selectNode(nodeId)
+                                    }
+                                },
+                                onDismissPopover: {
+                                    withAnimation(AppMotion.tapFeedback(reduceMotion: reduceMotion)) {
+                                        pathModel.dismissPopover()
+                                    }
+                                },
+                                onStartLesson: { nodeId in
+                                    pathModel.startLesson(for: nodeId)
+                                }
+                            )
                         }
-
-                        Text("Step-by-step everyday dialogues and quick practice turns will appear here.")
-                            .font(AppTypography.bodyMd)
-                            .foregroundStyle(AppColors.onSurfaceVariant)
-
-                        HStack(spacing: AppSpacing.sm) {
-                            Chip(text: settings.level.code, style: .level)
-                            Chip(text: settings.pair.shortLabel, style: .neutral)
-                        }
+                    }
+                    .padding(.horizontal, AppSpacing.lg)
+                    .padding(.top, AppSpacing.md)
+                    .padding(.bottom, AppSpacing.xxl)
+                }
+                .onChange(of: pathModel.selectedNodeId) { _, newValue in
+                    guard let newValue else { return }
+                    let targetId = "popover.\(newValue)"
+                    withAnimation(AppMotion.sheetEnter(reduceMotion: reduceMotion)) {
+                        scrollProxy.scrollTo(targetId, anchor: .center)
                     }
                 }
             }
-            .padding(.horizontal, AppSpacing.lg)
-            .padding(.top, AppSpacing.lg)
-            .padding(.bottom, AppSpacing.xxl)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(AppColors.surface)
+        .background(pathBackground)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("root.learn")
+        .navigationDestination(item: $pathModel.activeLesson) { lesson in
+            LessonPlayerView(lesson: lesson) {
+                pathModel.completeLesson(id: lesson.id)
+            }
+        }
     }
 
-    private var header: some View {
-        HStack(spacing: AppSpacing.sm) {
-            Text("Learn")
-                .font(AppTypography.displayLgMobile)
-                .foregroundStyle(AppColors.onSurface)
-
-            Chip(text: settings.level.code, style: .level)
-
-            Spacer()
-
-            IconButton(
-                systemImage: "gearshape",
-                accessibilityLabel: "Settings",
-                action: openSettings
-            )
-            .accessibilityIdentifier("learn.settingsButton")
-        }
+    private var pathBackground: some View {
+        LinearGradient(
+            colors: [AppColors.surfaceContainerLow, AppColors.surface],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+        .ignoresSafeArea()
     }
 }
 
 #Preview("Light") {
-    LearnRootView()
-        .environment(AppSettings())
-        .frame(width: 393, height: 760)
-        .preferredColorScheme(.light)
+    NavigationStack {
+        LearnRootView()
+    }
+    .environment(AppSettings())
+    .frame(width: 393, height: 787)
+    .preferredColorScheme(.light)
 }
 
 #Preview("Dark") {
-    LearnRootView()
-        .environment(AppSettings())
-        .frame(width: 393, height: 760)
-        .preferredColorScheme(.dark)
+    NavigationStack {
+        LearnRootView()
+    }
+    .environment(AppSettings())
+    .frame(width: 393, height: 787)
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Light - Popover") {
+    NavigationStack {
+        LearnRootView(initialSelectedNodeId: "u1-l4")
+    }
+    .environment(AppSettings())
+    .frame(width: 393, height: 787)
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark - Popover") {
+    NavigationStack {
+        LearnRootView(initialSelectedNodeId: "u1-l4")
+    }
+    .environment(AppSettings())
+    .frame(width: 393, height: 787)
+    .preferredColorScheme(.dark)
 }
