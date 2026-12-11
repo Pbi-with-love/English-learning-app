@@ -19,10 +19,25 @@ struct EnglishLearningApp: App {
         }
         .defaultSize(width: Metrics.phoneWidth, height: Metrics.phoneHeight)
         .windowResizability(.contentSize)
+        // Unit tests only need the host process, not a window: skip it to save CPU.
+        .defaultLaunchBehavior(Self.isUnitTestHost ? .suppressed : .automatic)
+    }
+
+    private static var isUnitTestHost: Bool {
+        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
     }
 
     @ViewBuilder
     private var rootContent: some View {
+        if Self.isUnitTestHost {
+            EmptyView()
+        } else {
+            appContent
+        }
+    }
+
+    @ViewBuilder
+    private var appContent: some View {
         #if DEBUG
         if CommandLine.arguments.contains("-componentGallery") {
             ComponentGalleryView()
