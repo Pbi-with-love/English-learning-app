@@ -1,54 +1,93 @@
 import SwiftUI
 
-/// Placeholder onboarding view; not presented until Spec 002.
+/// Container orchestrating the 3-screen onboarding flow and persisting choices into `AppSettings`.
+@MainActor
 struct OnboardingRootView: View {
+    @Environment(AppSettings.self) private var settings
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var viewModel: OnboardingViewModel
+
+    init(viewModel: OnboardingViewModel? = nil) {
+        _viewModel = State(initialValue: viewModel ?? OnboardingViewModel())
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: AppSpacing.xl) {
-            Spacer()
-
-            VStack(alignment: .leading, spacing: AppSpacing.sm) {
-                Chip(text: "EN ↔ FI", style: .level)
-
-                Text("Welcome to NordicLingo")
-                    .font(AppTypography.displayLg)
-                    .foregroundStyle(AppColors.onSurface)
-
-                Text("Calm, focused practice for everyday English and Finnish.")
-                    .font(AppTypography.bodyLg)
-                    .foregroundStyle(AppColors.onSurfaceVariant)
-            }
-
-            CardContainer {
-                VStack(alignment: .leading, spacing: AppSpacing.sm) {
-                    Text("Onboarding setup")
-                        .font(AppTypography.titleMd)
-                        .foregroundStyle(AppColors.onSurface)
-
-                    Text("Choose your learning direction and CEFR level here in a future update.")
-                        .font(AppTypography.bodyMd)
-                        .foregroundStyle(AppColors.onSurfaceVariant)
+        Group {
+            switch viewModel.step {
+            case .welcome:
+                OnboardingWelcomeView {
+                    withStepAnimation {
+                        viewModel.getStarted()
+                    }
                 }
+            case .direction:
+                OnboardingDirectionView(
+                    selectedPair: viewModel.selectedPair,
+                    canContinue: viewModel.canContinueFromDirection,
+                    onSelectPair: { pair in
+                        withTapAnimation {
+                            viewModel.selectPair(pair)
+                        }
+                    },
+                    onBack: {
+                        withStepAnimation {
+                            viewModel.goBack()
+                        }
+                    },
+                    onContinue: {
+                        withStepAnimation {
+                            viewModel.continueToLevel()
+                        }
+                    }
+                )
+            case .level:
+                OnboardingLevelView(
+                    title: viewModel.levelScreenTitle,
+                    selectedLevel: viewModel.selectedLevel,
+                    canStart: viewModel.canStartLearning,
+                    onSelectLevel: { level in
+                        withTapAnimation {
+                            viewModel.selectLevel(level)
+                        }
+                    },
+                    onBack: {
+                        withStepAnimation {
+                            viewModel.goBack()
+                        }
+                    },
+                    onStartLearning: {
+                        viewModel.finish(into: settings)
+                    }
+                )
             }
-
-            Spacer()
-
-            PrimaryButton(title: "Get started") {}
-                .accessibilityIdentifier("onboarding.startButton")
         }
-        .padding(AppSpacing.lg)
         .frame(width: 393, height: 852)
         .background(AppColors.surface)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("root.onboarding")
     }
+
+    private func withStepAnimation(_ body: () -> Void) {
+        withAnimation(AppMotion.sheetEnter(reduceMotion: reduceMotion)) {
+            body()
+        }
+    }
+
+    private func withTapAnimation(_ body: () -> Void) {
+        withAnimation(AppMotion.tapFeedback(reduceMotion: reduceMotion)) {
+            body()
+        }
+    }
 }
 
 #Preview("Light") {
     OnboardingRootView()
+        .environment(AppSettings.isolated())
         .preferredColorScheme(.light)
 }
 
 #Preview("Dark") {
     OnboardingRootView()
+        .environment(AppSettings.isolated())
         .preferredColorScheme(.dark)
 }
